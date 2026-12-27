@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Latihan Kilat TIU: Silogisme dan Deret</title>
+<meta name="claude:search" content="Game kuis interaktif untuk materi TIU CPNS (Tes Intelegensia Umum): silogisme dan deret angka, masing-masing tiga soal dengan tingkat mudah, sedang, dan tinggi. Ada skor berdasarkan kesulitan dan tombol petunjuk. Hasil benar atau salah ditampilkan, pembahasan dibahas bersama pengajar. Cocok untuk live class.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f7;--ink:#14213d;--card:#fff;--line:#dfe3ee;--mut:#5d6580;--acc:#2b4acb;--acc2:#fff;--ok:#12805c;--okb:#dcf6e9;--no:#b3321f;--nob:#fde4de;
+--e:#12805c;--eb:#dcf6e9;--m:#8a6100;--mb:#fdf0c2;--h:#b3321f;--hb:#fde4de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--ink:#eef1fb;--card:#171f38;--line:#2e3a62;--mut:#a2abc9;--acc:#7f98ff;--acc2:#0e1424;--ok:#4fd19b;--okb:#12382c;--no:#ff8f7c;--nob:#431d16;--e:#4fd19b;--eb:#12382c;--m:#f0c34f;--mb:#3d3110;--h:#ff8f7c;--hb:#431d16;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,.sora{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-weight:800}.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;margin-bottom:10px}.hero p{color:var(--mut);max-width:54ch}
+.decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.deck{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s,border-color .15s}
+.deck:hover{transform:translateY(-3px);border-color:var(--acc)}.deck h2{font-size:1.35rem;margin-bottom:6px}.deck span{color:var(--mut);font-size:.95rem}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.9rem;color:var(--mut)}
+.btn{background:var(--acc);color:var(--acc2);border:0;border-radius:10px;padding:11px 20px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:.95rem;margin-bottom:12px}
+.bd{border-radius:99px;padding:2px 12px;font-weight:600;font-size:.85rem}
+.bd.e{color:var(--e);background:var(--eb)}.bd.m{color:var(--m);background:var(--mb)}.bd.h{color:var(--h);background:var(--hb)}
+.body{font-size:1.15rem;font-weight:500}.body p{margin:0 0 .6em}.body .pr{display:block;margin:4px 0}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;min-width:300px;font-weight:500}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:var(--bg)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 16px;transition:transform .12s,border-color .12s}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-family:Sora,sans-serif}
+.opt:not([disabled]):hover{border-color:var(--acc);transform:translateY(-2px)}.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.opt.ok b{background:var(--ok);color:var(--acc2)}.opt.no b{background:var(--no);color:var(--acc2)}
+.hint{margin-top:12px;color:var(--mut);font-size:.98rem}.hint .tip{background:var(--mb);color:var(--ink);border-radius:10px;padding:10px 14px;margin-top:8px}
+.ex{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:14px 16px;animation:up .3s}
+.ex.ok{border-left-color:var(--ok)}.ex.no{border-left-color:var(--no)}.ex h3{margin:0 0 4px;font-family:Sora,sans-serif;font-size:1.05rem}
+.ex p{margin:6px 0 0}
+.row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.big{font-size:3.6rem;font-weight:800}
+.rc{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* palet papan tulis: kuning, cokelat, biru */
+:root{--bg:#ffd84a;--ink:#1b2a4a;--card:#fffdf2;--line:#e0b92f;--mut:#5a4a1d;--acc:#2a5aa6;--acc2:#fff;--brown:#6b4a1a;--board:#2a5aa6;--hl:#ffe45c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2110;--ink:#fff3c4;--card:#3a2d14;--line:#6b4a1a;--mut:#d9c68a;--acc:#ffd84a;--acc2:#2a2110;--hl:#ffe45c}}
+.brand{background:var(--board);color:var(--hl);border:3px solid var(--brown);border-radius:10px;padding:2px 12px}
+.pill{border:2px solid var(--brown)}
+.deck{background:var(--board);color:#fff;border:6px solid var(--brown);border-radius:14px}
+.deck h2{color:var(--hl);font-size:1.7rem}.deck span{color:#fff}.deck:hover{border-color:var(--brown);transform:translateY(-3px)}
+.q{background:var(--board);color:#fff;border:6px solid var(--brown);border-radius:14px}
+.q .meta{color:#dbe6ff}.q .body{color:#fff}.q th{background:rgba(255,255,255,.15)}.q th,.q td{border-color:rgba(255,255,255,.4)}
+.q .big{color:var(--hl)}.q .rc{border-color:rgba(255,255,255,.3)}.q p{color:#fff}.q .btn{background:var(--hl);color:#1b2a4a}.q .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+.q .meta{color:#dbe6ff}
+.bar{background:rgba(107,74,26,.25)}.bar i{background:var(--brown)}
+.opt{border:2px solid var(--brown)}.opt b{background:var(--hl);color:#1b2a4a}
+.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--no)}
+.hero h1{color:var(--ink)}
+.btn.alt{border:2px solid var(--brown)}
+.opt.pk{border-color:var(--brown);box-shadow:0 0 0 3px var(--hl)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+const LV=[["Mudah","e",10],["Sedang","m",20],["Tinggi","h",30]];
+const D={
+sil:{n:"Silogisme",qs:[
+{tp:"Silogisme",lv:0,h:"<span class='pr'>Jika Chelsea menang melawan Liverpool, maka Chelsea menjuarai liga Inggris.</span><span class='pr'>Hari ini Chelsea kalah.</span><p style='margin-top:8px'>Kesimpulan yang benar adalah ....</p>",
+o:["Chelsea sedang tidak beruntung","Chelsea mungkin bisa juara tahun depan","Terdapat dua juara","Chelsea tidak menjuarai liga Inggris","Tidak dapat ditarik kesimpulan"],a:4,
+hint:"Aturan jika-maka hanya berlaku satu arah. Apa yang terjadi kalau syarat awalnya tidak terpenuhi?"},
+{tp:"Silogisme",lv:1,h:"<span class='pr'>Seluruh orang yang mengendarai mobil wajib memiliki SIM A.</span><span class='pr'>Sebagian mahasiswa tidak memiliki SIM A.</span><p style='margin-top:8px'>Kesimpulan yang tepat adalah ....</p>",
+o:["Sebagian pengendara yang memiliki SIM A adalah mahasiswa","Semua mahasiswa yang mengendarai mobil wajib memiliki SIM A","Tidak ada mahasiswa yang mengendarai mobil yang tidak wajib memiliki SIM A","Sebagian mahasiswa bukan orang yang mengendarai mobil","Setiap mahasiswa tidak memiliki SIM A"],a:3,
+hint:"Mahasiswa yang tidak punya SIM A, mungkinkah mereka pengendara mobil?"},
+{tp:"Silogisme",lv:2,h:"<span class='pr'>Sistem pembayaran nontunai berstandar nasional mensyaratkan enkripsi berlapis pada setiap transaksi.</span><span class='pr'>Aplikasi perbankan dengan enkripsi berlapis memperoleh izin operasional penuh dari otoritas.</span><span class='pr'>Sebagian platform niaga-el di kota besar belum memperoleh izin operasional penuh dari otoritas.</span><p style='margin-top:8px'>Kesimpulan yang tepat adalah ....</p>",
+o:["Sebagian platform niaga-el di kota besar tidak menggunakan sistem pembayaran nontunai berstandar nasional","Platform niaga-el di kota besar tidak menggunakan sistem pembayaran nontunai berstandar nasional","Sebagian platform niaga-el di kota besar menerapkan enkripsi berlapis pada setiap transaksi","Aplikasi perbankan berstandar nasional merupakan platform niaga-el","Tidak ada platform niaga-el di kota besar yang menggunakan sistem pembayaran nontunai berstandar nasional"],a:0,
+hint:"Susun rantainya: berstandar nasional, enkripsi berlapis, izin penuh. Lalu balik arahnya untuk yang belum berizin."}
+]},
+der:{n:"Deret",qs:[
+{tp:"Deret",lv:0,h:"<p>5 , 15 , 45 , 135 , ...</p>",o:["270","360","405","540","810"],a:2,
+hint:"Bandingkan suku kedua dengan suku pertama. Dikali atau ditambah berapa?"},
+{tp:"Deret",lv:1,h:"<p>Bilangan pada tabel berikut disusun dengan aturan yang sama pada setiap baris.</p><div class='tw'><table><tr><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr><tr><td>3</td><td>5</td><td>4</td><td>11</td></tr><tr><td>6</td><td>2</td><td>7</td><td>5</td></tr><tr><td>4</td><td>4</td><td>3</td><td>13</td></tr><tr><td>5</td><td>6</td><td>8</td><td>x</td></tr></table></div><p>Nilai x adalah ....</p>",
+o:["19","22","30","38","48"],a:1,
+hint:"Coba kalikan dua kolom pertama, lalu lihat selisihnya dengan kolom ketiga."},
+{tp:"Deret",lv:2,h:"<p>3 , 4 , 8 , 17 , 33 , 58 , ...</p>",o:["86","90","92","94","98"],a:3,
+hint:"Hitung selisih dua suku berurutan, lalu amati selisih-selisih itu bilangan apa."}
+]}};
+const app=document.getElementById("app"),L="ABCDE";let S=null;
+const deck=k=>k==="all"?[0,1,2].flatMap(i=>[D.sil.qs[i],D.der.qs[i]]):D[k].qs;
+const hdr=()=>`<div class="top"><div class="brand sora">Latihan Kilat TIU</div><div class="pill" aria-live="polite">${S?"Skor "+S.score:"Siap?"}</div></div>`;
+function home(){S=null;app.innerHTML=hdr()+`<section class="hero"><h1>Silogisme dan deret, level demi level.</h1><p>Enam soal campuran, masing-masing tiga soal silogisme dan deret: mudah (10 poin), sedang (20 poin), dan tinggi (30 poin). Jawab sekali per soal. Salah berarti 0 poin, tanpa pengurangan. Petunjuk gratis. Pembahasan dibahas bersama di kelas.</p></section>
+<div class="decks"><button class="deck" data-a="go" data-v="all"><h2 class="sora">Mulai Campuran</h2><span>6 soal silogisme dan deret selang-seling, maks 120 poin</span></button></div>`}
+function show(){const q=S.qs[S.i],n=S.qs.length,l=LV[q.lv];S.done=false;S.hint=false;
+app.innerHTML=hdr()+`<div class="bar"><i style="width:${S.i/n*100}%"></i></div><div class="q"><div class="meta"><span>${q.tp}, soal ${S.k==="all"?S.i+1:S.i+1} dari ${n}</span><span class="bd ${l[1]}">${l[0]} · ${l[2]} poin</span></div><div class="body">${q.h}</div></div>
+<div class="opts" id="opts">${q.o.map((t,i)=>`<button class="opt" data-a="pick" data-v="${i}"><b>${L[i]}</b><span>${t}</span></button>`).join("")}</div>
+<div class="hint" id="hint"><button class="btn alt" data-a="hint">Petunjuk</button></div><div id="fb"></div>`}
+function pick(i){if(S.done)return;S.done=true;const q=S.qs[S.i],ok=i===q.a,base=LV[q.lv][2],p=ok?base:0;S.score+=p;S.log.push({tp:q.tp,lv:q.lv,ok,p});
+const os=document.getElementById("opts").children;[...os].forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add("pk")});
+document.querySelector(".pill").textContent="Skor "+S.score;document.getElementById("hint").remove();
+const last=S.i===S.qs.length-1;
+document.getElementById("fb").innerHTML=`<div class="ex ${ok?"ok":"no"}"><h3>${ok?"Benar! +"+p+" poin":"Salah, 0 poin"}</h3><p>Pembahasan akan dibahas bersama di kelas.</p></div><div class="row"><button class="btn" data-a="${last?"end":"next"}">${last?"Lihat hasil":"Soal berikutnya"}</button></div>`;
+document.getElementById("fb").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function end(){const mx=S.qs.reduce((s,q)=>s+LV[q.lv][2],0),r=S.score/mx;
+app.innerHTML=hdr()+`<div class="q" style="text-align:center"><div class="meta" style="justify-content:center">Hasil</div><div class="big sora">${S.score}<span style="font-size:1.5rem;color:var(--mut)"> / ${mx}</span></div><p>${r>=.9?"Luar biasa, nalarmu tajam.":r>=.6?"Bagus. Ulangi soal yang salah untuk mengejar skor penuh.":"Tidak apa-apa, simak pembahasan di kelas dan coba lagi."}</p>
+<div style="text-align:left;margin-top:12px">${S.log.map(x=>`<div class="rc"><span>${x.tp}, <span class="bd ${LV[x.lv][1]}">${LV[x.lv][0]}</span></span><span>${x.ok?"Benar":"Salah"} · ${x.p} poin</span></div>`).join("")}</div>
+<div class="row" style="justify-content:center"><button class="btn" data-a="go" data-v="${S.k}">Main lagi</button><button class="btn alt" data-a="home">Menu utama</button></div></div>`}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a==="go"){S={k:v,qs:deck(v),i:0,score:0,log:[],done:false,hint:false};show()}
+else if(a==="pick")pick(+v);
+else if(a==="next"){S.i++;show()}
+else if(a==="end")end();
+else if(a==="home")home();
+else if(a==="hint"&&!S.done){S.hint=true;document.getElementById("hint").innerHTML=`<div class="tip">Petunjuk: ${S.qs[S.i].hint}</div>`}});
+home();
+})();
+</script>
+</body>
+</html>
